@@ -1,0 +1,6 @@
+config.json
+nick_stack_state.json
+nick_stack_log.txt
+tax_log.csv
+*.pyc
+__pycache__/

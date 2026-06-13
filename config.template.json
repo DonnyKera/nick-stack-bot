@@ -1,0 +1,110 @@
+{
+  "portfolio": {
+    "name": "AI Trading v1.0",
+    "starting_capital_usd": 200.0,
+    "hard_stop_portfolio_floor_usd": 120.0,
+    "max_single_trade_usd_before_log": 50.0
+  },
+  "api": {
+    "api_key": "YOUR_API_KEY",
+    "api_secret": "YOUR_API_SECRET",
+    "portfolio_uuid": "YOUR_PORTFOLIO_UUID",
+    "base_url": "https://api.coinbase.com/api/v3/brokerage"
+  },
+  "dry_run": true,
+  "loop_interval_seconds": 300,
+  "layer1": {
+    "allocation_pct": 0.6,
+    "btc_pct": 0.6,
+    "eth_pct": 0.4
+  },
+  "layer2": {
+    "allocation_pct": 0.3,
+    "sell_above_entry_pct": 0.07,
+    "dip_rules": [
+      {
+        "rule_id": "dip_24h_7pct",
+        "drop_type": "24h_pct",
+        "threshold": -0.07,
+        "buy_usd": 20.0
+      },
+      {
+        "rule_id": "dip_high_15pct",
+        "drop_type": "from_high_pct",
+        "threshold": -0.15,
+        "buy_usd": 25.0
+      },
+      {
+        "rule_id": "dip_high_25pct",
+        "drop_type": "from_high_pct",
+        "threshold": -0.25,
+        "buy_usd": 15.0
+      }
+    ]
+  },
+  "layer3": {
+    "allocation_pct": 0.1,
+    "asset": "SOL",
+    "stop_loss_pct": -0.3
+  },
+  "take_profit_rules": [
+    {
+      "asset": "BTC",
+      "price_usd": 70000,
+      "sell_pct_of_position": 0.1
+    },
+    {
+      "asset": "ETH",
+      "price_usd": 1900,
+      "sell_pct_of_position": 0.1
+    },
+    {
+      "asset": "BTC",
+      "price_usd": 75000,
+      "sell_pct_of_position": 0.2
+    },
+    {
+      "asset": "BTC",
+      "price_usd": 85000,
+      "sell_pct_of_position": 0.2
+    },
+    {
+      "asset": "BTC",
+      "price_usd": 100000,
+      "sell_pct_of_position": 0.2
+    },
+    {
+      "asset": "ETH",
+      "price_usd": 2200,
+      "sell_pct_of_position": 0.2
+    },
+    {
+      "asset": "ETH",
+      "price_usd": 2800,
+      "sell_pct_of_position": 0.2
+    },
+    {
+      "asset": "ETH",
+      "price_usd": 3500,
+      "sell_pct_of_position": 0.2
+    }
+  ],
+  "rebalancing": {
+    "check_interval_hours": 168,
+    "drift_threshold_pct": 0.05,
+    "limit_order_timeout_hours": 24
+  },
+  "orders": {
+    "limit_slippage_pct": 0.001
+  },
+  "alerts": {
+    "email_enabled": false,
+    "email_to": "nick@leydorflawfirm.com",
+    "email_from": "your_email@gmail.com",
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "smtp_user": "your_email@gmail.com",
+    "smtp_password": "YOUR_APP_PASSWORD",
+    "terminal_alerts": true
+  }
+}
